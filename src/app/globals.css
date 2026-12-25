@@ -52,31 +52,49 @@ body {
   animation: susun 700ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
 }
 
-/* Bagian halaman muncul saat digulir, diatur oleh components/merek/animasi-gulir.tsx */
+/* Bagian halaman muncul saat digulir, diatur oleh components/merek/animasi-gulir.tsx.
+   Memakai properti translate, bukan transform, supaya transform milik elemen tidak tertimpa. */
 .muncul {
   opacity: 0;
-  transform: translateY(32px);
-  transition:
-    opacity 700ms ease var(--tunda, 0ms),
-    transform 800ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--tunda, 0ms);
+  translate: 0 32px;
 }
 
+/* Transisi hanya saat muncul. Saat keluar layar, blok langsung disembunyikan agar siap diputar ulang. */
 .muncul.tampil {
   opacity: 1;
-  transform: none;
+  translate: none;
+  transition:
+    opacity 700ms ease var(--tunda, 0ms),
+    translate 800ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--tunda, 0ms);
+}
+
+/* Penutup sebelum JavaScript siap, agar isi tidak tampil lalu hilang lalu muncul lagi.
+   Huruf K beranda (.blok) punya animasinya sendiri, jadi bagiannya tidak ditutup utuh. */
+.gulir-awal :is(section, footer, main > div):not(:has(.blok)),
+.gulir-awal :is(section, footer, main > div):has(.blok) > div > :not(:has(.blok)) {
+  opacity: 0;
+  /* Pengaman: kalau JavaScript gagal dimuat, isi tetap tampil setelah 2,5 detik. */
+  animation: gulir-paksa 0s 2.5s forwards;
+}
+
+@keyframes gulir-paksa {
+  to {
+    opacity: 1;
+  }
 }
 
 @media print {
-  .muncul {
-    opacity: 1;
-    transform: none;
+  .muncul,
+  .gulir-awal :is(section, footer, main > div) {
+    opacity: 1 !important;
+    translate: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .muncul {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 
   html {

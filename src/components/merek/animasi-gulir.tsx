@@ -1,18 +1,20 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 /*
  * Animasi muncul saat digulir, untuk semua halaman.
  * Setiap bagian (section, footer, dan div langsung di bawah main) dipecah menjadi blok-blok isinya.
  * Isi grid dan daftar (ol/ul) dianimasikan satu per satu dengan jeda bertahap.
- * Blok yang sudah terlihat saat halaman dibuka tidak disembunyikan, supaya tidak berkedip.
+ * Animasi diputar ulang setiap kali blok keluar layar lalu masuk lagi,
+ * saat halaman dibuka, dan saat halaman dibuka kembali lewat tombol kembali.
  * Pasang data-tanpa-animasi pada elemen yang tidak boleh ikut dianimasikan.
  */
 
 const JEDA_MS = 90;
 const JEDA_MAKS = 5;
+const AKAR = "section, footer, main > div";
 
 function berupaKumpulan(el: Element) {
   const gaya = getComputedStyle(el);
@@ -22,13 +24,13 @@ function berupaKumpulan(el: Element) {
   return gaya.display === "grid" || gaya.display === "inline-grid";
 }
 
-function kumpulkan(el: Element, hasil: Element[], kedalaman: number) {
+function kumpulkan(el: Element, hasil: HTMLElement[], kedalaman: number) {
   if (el.closest("[data-tanpa-animasi]") || el.querySelector(".blok")) return;
   if (kedalaman < 2 && el.children.length > 1 && berupaKumpulan(el)) {
     for (const anak of Array.from(el.children)) kumpulkan(anak, hasil, kedalaman + 1);
     return;
   }
-  hasil.push(el);
+  hasil.push(el as HTMLElement);
 }
 
 function wadahIsi(bagian: Element) {
@@ -42,54 +44,90 @@ function wadahIsi(bagian: Element) {
 export default function AnimasiGulir() {
   const jalur = usePathname();
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
+  useLayoutEffect(() => {
+    const akar = document.documentElement;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      akar.classList.remove("gulir-awal");
+      return;
+    }
 
-    const sasaran: Element[] = [];
-    const AKAR = "section, footer, main > div";
+    const sasaran: HTMLElement[] = [];
     for (const bagian of Array.from(document.querySelectorAll(AKAR))) {
       if (bagian.parentElement?.closest(AKAR)) continue;
       for (const anak of Array.from(wadahIsi(bagian).children)) kumpulkan(anak, sasaran, 0);
     }
 
-    const tinggiLayar = window.innerHeight;
-    const pengamat = new IntersectionObserver(
+    const urutan = new Map<Element | null, number>();
+    for (const el of sasaran) {
+      const ke = urutan.get(el.parentElement) ?? 0;
+      urutan.set(el.parentElement, ke + 1);
+      el.style.setProperty("--tunda", `${Math.min(ke, JEDA_MAKS) * JEDA_MS}ms`);
+      el.classList.add("muncul");
+    }
+    // Blok sudah tersembunyi satu per satu, penutup awal seluruh bagian boleh dilepas.
+    akar.classList.remove("gulir-awal");
+
+    // Masuk dihitung sedikit di atas tepi bawah layar, keluar dihitung saat blok benar-benar lepas dari layar.
+    const pengamatMasuk = new IntersectionObserver(
       (catatan) => {
-        for (const c of catatan) {
-          if (!c.isIntersecting) continue;
-          const el = c.target as HTMLElement;
-          pengamat.unobserve(el);
-          el.classList.add("tampil");
-          const selesai = (e: TransitionEvent) => {
-            if (e.target !== el || e.propertyName !== "opacity") return;
-            el.removeEventListener("transitionend", selesai);
-            el.classList.remove("muncul", "tampil");
-            el.style.removeProperty("--tunda");
-          };
-          el.addEventListener("transitionend", selesai);
-        }
+        for (const c of catatan) if (c.isIntersecting) c.target.classList.add("tampil");
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
+    const pengamatKeluar = new IntersectionObserver((catatan) => {
+      for (const c of catatan) if (!c.isIntersecting) c.target.classList.remove("tampil");
+    });
 
-    const urutan = new Map<Element | null, number>();
-    for (const el of sasaran) {
-      if (el.getBoundingClientRect().top < tinggiLayar) continue;
-      const induk = el.parentElement;
-      const ke = urutan.get(induk) ?? 0;
-      urutan.set(induk, ke + 1);
-      const h = el as HTMLElement;
-      h.style.setProperty("--tunda", `${Math.min(ke, JEDA_MAKS) * JEDA_MS}ms`);
-      h.classList.add("muncul");
-      pengamat.observe(h);
+    // Huruf K beranda (.blok) memakai animasi CSS sendiri. Saat lepas dari layar animasinya dimatikan,
+    // dan saat masuk lagi dinyalakan kembali sehingga kotak-kotaknya tersusun ulang dari awal.
+    const wadahBlok = new Set<HTMLElement>();
+    for (const b of Array.from(document.querySelectorAll<HTMLElement>(".blok"))) {
+      if (b.parentElement) wadahBlok.add(b.parentElement);
     }
+    const pengamatBlok = new IntersectionObserver((catatan) => {
+      for (const c of catatan) {
+        for (const b of Array.from(c.target.querySelectorAll<HTMLElement>(".blok"))) {
+          if (c.isIntersecting) b.style.removeProperty("animation-name");
+          else b.style.animationName = "none";
+        }
+      }
+    });
+
+    const amati = () => {
+      for (const el of sasaran) {
+        pengamatMasuk.observe(el);
+        pengamatKeluar.observe(el);
+      }
+      for (const w of wadahBlok) pengamatBlok.observe(w);
+    };
+    amati();
+
+    // Halaman dibuka kembali dari riwayat (tombol kembali): putar ulang dari awal.
+    const bukaKembali = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      pengamatMasuk.disconnect();
+      pengamatKeluar.disconnect();
+      pengamatBlok.disconnect();
+      for (const el of sasaran) el.classList.remove("tampil");
+      for (const w of wadahBlok) {
+        for (const b of Array.from(w.querySelectorAll<HTMLElement>(".blok"))) b.style.animationName = "none";
+      }
+      void akar.offsetHeight;
+      amati();
+    };
+    window.addEventListener("pageshow", bukaKembali);
 
     return () => {
-      pengamat.disconnect();
-      for (const el of document.querySelectorAll(".muncul")) {
+      window.removeEventListener("pageshow", bukaKembali);
+      pengamatMasuk.disconnect();
+      pengamatKeluar.disconnect();
+      pengamatBlok.disconnect();
+      for (const w of wadahBlok) {
+        for (const b of Array.from(w.querySelectorAll<HTMLElement>(".blok"))) b.style.removeProperty("animation-name");
+      }
+      for (const el of sasaran) {
         el.classList.remove("muncul", "tampil");
-        (el as HTMLElement).style.removeProperty("--tunda");
+        el.style.removeProperty("--tunda");
       }
     };
   }, [jalur]);
