@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-judul: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-klasik: var(--font-cormorant), Georgia, serif;
+
+  /* Merek Khaa Works, sama dengan khaa-kos */
+  --color-tinta: #141224;
+  --color-ungu: #6b4eff;
+  --color-ungu-tua: #4632c8;
+  --color-lime: #c6f432;
+  --color-latar: #f6f5fb;
+  --color-garis: #dcd9e8;
+  --color-redup: #5e5a74;
+  --color-lembut: #c9c6da;
+  --color-bata: #ff7a5c;
+  --color-tepi: #5a5670;
+  --color-sekat: #35324a;
+
+  /* Suasana Undangan Digital */
+  --color-malam: #0f0d0a;
+  --color-malam-muda: #1a1610;
+  --color-gading: #efe6d2;
+  --color-gading-redup: #c5ba9f;
+  --color-emas: #e3c173;
+  --color-emas-muda: #f5dc96;
+  --color-garis-malam: #3b3122;
+  --color-garis-emas: #5b4a28;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-latar);
+  color: var(--color-tinta);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Huruf K di beranda: kotak datang dari luar lalu tersusun */
+@keyframes susun {
+  from {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.55);
+    opacity: 0;
+  }
+}
+
+.blok {
+  animation: susun 700ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+
+/* Bagian halaman muncul saat digulir, diatur oleh components/merek/animasi-gulir.tsx */
+.muncul {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms ease var(--tunda, 0ms),
+    transform 800ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--tunda, 0ms);
+}
+
+.muncul.tampil {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .muncul {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muncul {
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
