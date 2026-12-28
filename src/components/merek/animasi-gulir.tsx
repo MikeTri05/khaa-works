@@ -98,7 +98,6 @@ export default function AnimasiGulir() {
     };
     amati();
 
-    // Halaman dibuka kembali dari riwayat (tombol kembali): putar ulang dari awal.
     const bukaKembali = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       pengamatMasuk.disconnect();
