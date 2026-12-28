@@ -29,7 +29,6 @@ export default function DaftarProduk({ produk }: { produk: Produk[] }) {
     ...(Object.keys(NAMA_JENIS) as JenisProduk[]).map((id) => ({ id, nama: NAMA_JENIS[id] })),
     { id: "segera", nama: "Segera hadir" },
   ];
-  // Pilihan yang belum punya produk tidak ditampilkan
   const pilihan = semuaPilihan.filter((s) => produk.some((p) => cocok(p, s.id)));
   const tampil = produk.filter((p) => cocok(p, saringan));
 
