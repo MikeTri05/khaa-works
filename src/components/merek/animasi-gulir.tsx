@@ -5,7 +5,6 @@ import { useLayoutEffect } from "react";
 
 /*
  * Animasi muncul saat digulir, untuk semua halaman.
- * Setiap bagian (section, footer, dan div langsung di bawah main) dipecah menjadi blok-blok isinya.
  */
 
 const JEDA_MS = 90;
