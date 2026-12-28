@@ -2,7 +2,6 @@ import Image from "next/image";
 import KotakKamar from "@/components/merek/kotak-kamar";
 import type { Produk } from "@/lib/skema-produk";
 
-// Satu kotak untuk setiap produk, bentuknya sama dengan kotak di logo.
 // langsung: gambar di baris pertama dimuat tanpa menunggu digulir.
 type Props = { kotak: Produk["kotak"]; ukuran: string; langsung?: boolean };
 
