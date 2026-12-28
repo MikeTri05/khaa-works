@@ -76,7 +76,6 @@ export default function AnimasiGulir() {
       for (const c of catatan) if (!c.isIntersecting) c.target.classList.remove("tampil");
     });
 
-    // dan saat masuk lagi dinyalakan kembali sehingga kotak-kotaknya tersusun ulang dari awal.
     const wadahBlok = new Set<HTMLElement>();
     for (const b of Array.from(document.querySelectorAll<HTMLElement>(".blok"))) {
       if (b.parentElement) wadahBlok.add(b.parentElement);
