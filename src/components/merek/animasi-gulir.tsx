@@ -64,7 +64,6 @@ export default function AnimasiGulir() {
         }
       }
     }
-    // Blok sudah tersembunyi satu per satu, penutup awal seluruh bagian boleh dilepas.
     akar.classList.remove("gulir-awal");
 
     // Masuk dihitung sedikit di atas tepi bawah layar, keluar dihitung saat blok benar-benar lepas dari layar.
