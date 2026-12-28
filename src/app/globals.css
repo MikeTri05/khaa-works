@@ -53,19 +53,22 @@ body {
 }
 
 /* Bagian halaman muncul saat digulir, diatur oleh components/merek/animasi-gulir.tsx.
-   Memakai properti translate, bukan transform, supaya transform milik elemen tidak tertimpa. */
-.muncul {
-  opacity: 0;
-  translate: 0 32px;
-}
+   Ditaruh di layer components supaya kelas Tailwind milik elemen (translate-*, opacity-*) tetap menang
+   dan tidak tertimpa. Elemen seperti itu cukup memudar tanpa bergeser. */
+@layer components {
+  .muncul {
+    opacity: 0;
+    translate: 0 32px;
+  }
 
-/* Transisi hanya saat muncul. Saat keluar layar, blok langsung disembunyikan agar siap diputar ulang. */
-.muncul.tampil {
-  opacity: 1;
-  translate: none;
-  transition:
-    opacity 700ms ease var(--tunda, 0ms),
-    translate 800ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--tunda, 0ms);
+  /* Transisi hanya saat muncul. Saat keluar layar, blok langsung disembunyikan agar siap diputar ulang. */
+  .muncul.tampil {
+    opacity: 1;
+    translate: none;
+    transition:
+      opacity 700ms ease var(--tunda, 0ms),
+      translate 800ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--tunda, 0ms);
+  }
 }
 
 /* Penutup sebelum JavaScript siap, agar isi tidak tampil lalu hilang lalu muncul lagi.
