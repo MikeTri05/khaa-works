@@ -24,7 +24,6 @@ function kumpulkan(el: Element, hasil: HTMLElement[], kedalaman: number) {
 }
 
 function wadahIsi(bagian: Element) {
-  // Kebanyakan bagian punya satu pembungkus lebar maksimum, ambil isinya.
   if (bagian.children.length === 1 && bagian.firstElementChild?.tagName === "DIV") {
     return bagian.firstElementChild;
   }
