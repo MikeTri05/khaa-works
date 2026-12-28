@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect } from "react";
 
 /*
- * Animasi muncul saat digulir, untuk semua halaman.
  */
 
 const JEDA_MS = 90;
