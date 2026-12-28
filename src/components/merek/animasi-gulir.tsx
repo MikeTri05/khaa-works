@@ -9,7 +9,6 @@ import { useLayoutEffect } from "react";
  * Isi grid dan daftar (ol/ul) dianimasikan satu per satu dengan jeda bertahap.
  * Animasi diputar ulang setiap kali blok keluar layar lalu masuk lagi,
  * saat halaman dibuka, dan saat halaman dibuka kembali lewat tombol kembali.
- * Pasang data-tanpa-animasi pada elemen yang tidak boleh ikut dianimasikan.
  */
 
 const JEDA_MS = 90;
