@@ -3,9 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useLayoutEffect } from "react";
 
-/*
- */
-
 const JEDA_MS = 90;
 const JEDA_MAKS = 5;
 const AKAR = "section, footer, main > div";
