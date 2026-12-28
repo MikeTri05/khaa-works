@@ -12,7 +12,6 @@ function arah(dx: number, dy: number, jeda: number): CSSProperties {
   return { "--dx": `${dx}px`, "--dy": `${dy}px`, animationDelay: `${jeda}ms` } as CSSProperties;
 }
 
-// Huruf K dari logo: enam kotak, masing-masing membawa ke produk aslinya
 export default function BlokK() {
   return (
     <div className="grid w-full max-w-[520px] grid-cols-3 gap-[clamp(10px,1.2vw,16px)] justify-self-center">
