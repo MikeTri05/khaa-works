@@ -53,7 +53,6 @@ export default function AnimasiGulir() {
       el.style.setProperty("--tunda", `${Math.min(ke, JEDA_MAKS) * JEDA_MS}ms`);
       el.classList.add("muncul");
     }
-    // Di HP lambat, pengaman CSS (2,5 detik) mungkin sudah menampilkan isi sebelum JavaScript siap.
     // Blok yang sudah terlihat jangan disembunyikan lagi, supaya isi tidak hilang lalu muncul ulang.
     if (akar.classList.contains("gulir-awal") && performance.now() > 2400) {
       for (const el of sasaran) {
