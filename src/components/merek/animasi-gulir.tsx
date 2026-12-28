@@ -9,7 +9,6 @@ const AKAR = "section, footer, main > div";
 
 function berupaKumpulan(el: Element) {
   const gaya = getComputedStyle(el);
-  // Daftar yang digeser ke samping dianimasikan utuh, karena isinya di luar layar tidak pernah "terlihat".
   if (gaya.overflowX === "auto" || gaya.overflowX === "scroll") return false;
   if (el.tagName === "OL" || el.tagName === "UL") return true;
   return gaya.display === "grid" || gaya.display === "inline-grid";
