@@ -6,7 +6,6 @@ import { useLayoutEffect } from "react";
 /*
  * Animasi muncul saat digulir, untuk semua halaman.
  * Setiap bagian (section, footer, dan div langsung di bawah main) dipecah menjadi blok-blok isinya.
- * Isi grid dan daftar (ol/ul) dianimasikan satu per satu dengan jeda bertahap.
  * Animasi diputar ulang setiap kali blok keluar layar lalu masuk lagi,
  */
 
