@@ -2,7 +2,6 @@ import Image from "next/image";
 import KotakKamar from "@/components/merek/kotak-kamar";
 import type { Produk } from "@/lib/skema-produk";
 
-// langsung: gambar di baris pertama dimuat tanpa menunggu digulir.
 type Props = { kotak: Produk["kotak"]; ukuran: string; langsung?: boolean };
 
 export default function KotakProduk({ kotak, ukuran, langsung = false }: Props) {
