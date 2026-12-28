@@ -66,7 +66,6 @@ export default function AnimasiGulir() {
     }
     akar.classList.remove("gulir-awal");
 
-    // Masuk dihitung sedikit di atas tepi bawah layar, keluar dihitung saat blok benar-benar lepas dari layar.
     const pengamatMasuk = new IntersectionObserver(
       (catatan) => {
         for (const c of catatan) if (c.isIntersecting) c.target.classList.add("tampil");
