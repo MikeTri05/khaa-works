@@ -5,6 +5,9 @@ const tautan = [
   { label: "Semua produk", href: "/produk" },
   { label: "Harga", href: "/#harga" },
   { label: "Tanya jawab", href: "/#tanya" },
+  { label: "Tentang", href: "/tentang" },
+  { label: "Kebijakan Privasi", href: "/privasi" },
+  { label: "Syarat", href: "/syarat" },
 ];
 
 export default function Kaki({ tema = "tinta" }: { tema?: "tinta" | "malam" }) {

@@ -28,7 +28,7 @@ export default function Beranda() {
     <>
       <div className="bg-tinta">
         <Kepala />
-        <section className="px-5 pb-[clamp(64px,8vw,116px)] pt-[clamp(44px,6vw,84px)] text-white md:px-[5vw] xl:px-[72px]">
+        <section className="overflow-x-clip px-5 pb-[clamp(64px,8vw,116px)] pt-[clamp(44px,6vw,84px)] text-white md:px-[5vw] xl:px-[72px]">
           <div className="mx-auto grid max-w-[1216px] items-center gap-14 lg:grid-cols-2">
             <div>
               <h1 className="text-balance font-judul text-[clamp(46px,6.1vw,84px)] font-bold leading-[0.98] tracking-[-0.035em]">
