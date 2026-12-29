@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 // Judul, deskripsi, dan pratinjau saat link dibagikan di WhatsApp atau media sosial
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
   return {
-    title: judul,
+    // Judul tab cukup nama merek. Judul halaman tetap dipakai untuk pratinjau saat link dibagikan.
+    title: { absolute: "Khaa Works" },
     description: deskripsi,
     alternates: { canonical: jalur },
     openGraph: {

@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Kepala from "@/components/merek/kepala";
-
-export const metadata: Metadata = { title: "Halaman tidak ditemukan" };
 
 export default function TidakDitemukan() {
   return (

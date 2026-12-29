@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT_SITUS),
-  title: { default: "Khaa Works", template: "%s · Khaa Works" },
+  title: "Khaa Works",
   applicationName: "Khaa Works",
   twitter: { card: "summary_large_image" },
 };

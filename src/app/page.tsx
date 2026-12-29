@@ -14,14 +14,11 @@ import { linkWa, PESAN_UMUM } from "@/lib/wa";
 
 const JUDUL = "Khaa Works · Undangan digital, aplikasi kos, dan lainnya";
 
-export const metadata: Metadata = {
-  ...metadataHalaman(
-    JUDUL,
-    "Khaa Works membuat undangan digital, aplikasi pencatatan kos, dan produk digital lain yang langsung bisa dipakai dari HP.",
-    "/",
-  ),
-  title: { absolute: JUDUL },
-};
+export const metadata: Metadata = metadataHalaman(
+  JUDUL,
+  "Khaa Works membuat undangan digital, aplikasi pencatatan kos, dan produk digital lain yang langsung bisa dipakai dari HP.",
+  "/",
+);
 
 export default function Beranda() {
   return (
