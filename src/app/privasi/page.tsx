@@ -30,7 +30,8 @@ export default function HalamanPrivasi() {
       <h2>Saat kamu membuka situs ini</h2>
       <p>
         Situs ini tidak punya formulir, akun, atau cookie. Penyedia hosting kami, Vercel, dapat mencatat data teknis seperti
-        alamat IP untuk menjalankan dan mengamankan situs. Nama yang kamu ketik di contoh undangan hanya tampil di layarmu dan
+        alamat IP untuk menjalankan dan mengamankan situs. Kami juga memakai Vercel Web Analytics untuk menghitung jumlah
+        kunjungan dan halaman yang dibuka. Statistik ini tanpa cookie dan tidak dipakai untuk mengenali siapa kamu. Nama yang kamu ketik di contoh undangan hanya tampil di layarmu dan
         tidak dikirim ke kami.
       </p>
 
@@ -64,7 +65,7 @@ export default function HalamanPrivasi() {
       <h2>Layanan yang kami pakai</h2>
       <ul>
         <li>Supabase untuk menyimpan data dan foto undangan, dengan server di Singapura.</li>
-        <li>Vercel untuk menjalankan situs.</li>
+        <li>Vercel untuk menjalankan situs dan menghitung kunjungan.</li>
         <li>WhatsApp untuk pemesanan dan komunikasi.</li>
       </ul>
 

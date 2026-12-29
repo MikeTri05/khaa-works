@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import AnimasiGulir from "@/components/merek/animasi-gulir";
 import { cormorant, inter, spaceGrotesk } from "@/lib/huruf";
 import { SKRIP_AWAL_GULIR } from "@/lib/skrip-gulir";
@@ -30,6 +31,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="font-sans antialiased">
         {children}
         <AnimasiGulir />
+        {/* Statistik kunjungan Vercel, tanpa cookie. Aktifkan juga di tab Analytics proyek Vercel. */}
+        <Analytics />
       </body>
     </html>
   );
