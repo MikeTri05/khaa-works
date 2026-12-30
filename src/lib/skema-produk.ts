@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// Gambar kotak produk di katalog
 const skemaKotak = z.discriminatedUnion("jenis", [
   z.object({ jenis: z.literal("gambar"), src: z.string().startsWith("/") }),
   z.object({ jenis: z.literal("kamar") }),
