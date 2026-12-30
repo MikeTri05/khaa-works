@@ -22,7 +22,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="id"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable} ${cormorant.variable}`}
-      // Skrip awal gulir menambah kelas pada <html> sebelum React berjalan.
       suppressHydrationWarning
     >
       <head>
@@ -31,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="font-sans antialiased">
         {children}
         <AnimasiGulir />
-        {/* Statistik kunjungan Vercel, tanpa cookie. Aktifkan juga di tab Analytics proyek Vercel. */}
+        {}
         <Analytics />
       </body>
     </html>
