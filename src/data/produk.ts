@@ -4,7 +4,6 @@ import { ALAMAT_KOS } from "@/lib/situs";
 import { skemaDaftarProduk } from "@/lib/skema-produk";
 
 // =====================================================
-// UBAH DI SINI untuk menambah atau mengubah produk.
 export const daftarProduk = skemaDaftarProduk.parse([
   {
     slug: "undangan-digital",
