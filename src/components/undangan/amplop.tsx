@@ -25,7 +25,7 @@ export default function Amplop({ nama, terbuka, onBuka }: Props) {
           <p className={`${segel.className} mt-0.5 text-[25px] leading-tight text-[#a8655c]`}>Pria &amp; Wanita</p>
         </div>
 
-        {/* kantong depan */}
+        {}
         <svg viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 z-20 h-full w-full">
           <path d="M0 0 L180 140 L360 0 V240 H0 Z" fill="#efe1cc" />
           <path d="M0 240 L165 125 M360 240 L195 125" stroke="#d8c4a6" strokeWidth="1" />
