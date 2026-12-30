@@ -1,6 +1,5 @@
 import { ALAMAT_UNDANGAN } from "@/lib/situs";
 
-// Kalau harga berubah, ubah juga di repo Undangan-Digital (src/app/page.tsx).
 export const paketUndangan = [
   {
     nama: "Basic",
