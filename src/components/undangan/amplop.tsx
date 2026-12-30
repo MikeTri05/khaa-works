@@ -31,7 +31,7 @@ export default function Amplop({ nama, terbuka, onBuka }: Props) {
           <path d="M0 240 L165 125 M360 240 L195 125" stroke="#d8c4a6" strokeWidth="1" />
         </svg>
 
-        {/* tutup amplop */}
+        {}
         <div
           className={`absolute inset-x-0 top-0 h-[62%] origin-top transition-transform duration-500 ${
             terbuka ? "z-[5] [transform:rotateX(180deg)]" : "z-30"
