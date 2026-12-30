@@ -3,7 +3,6 @@ import { rupiah } from "@/lib/format";
 import { ALAMAT_KOS } from "@/lib/situs";
 import { skemaDaftarProduk } from "@/lib/skema-produk";
 
-// =====================================================
 export const daftarProduk = skemaDaftarProduk.parse([
   {
     slug: "undangan-digital",
