@@ -4,7 +4,6 @@ import Kepala from "@/components/merek/kepala";
 
 type Props = { judul: string; berlaku: string; singkatnya: string[]; children: ReactNode };
 
-// data-tanpa-animasi: teks yang dibaca pelan tidak ikut memudar saat digulir.
 export default function HalamanDokumen({ judul, berlaku, singkatnya, children }: Props) {
   return (
     <>
