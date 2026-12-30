@@ -4,7 +4,6 @@ import { segel, tangan } from "@/lib/huruf-undangan";
 
 type Props = { nama: string; terbuka: boolean; onBuka: () => void };
 
-// Diambil dari template Surat & Scrapbook di repo Undangan-Digital, diperkecil untuk contoh
 export default function Amplop({ nama, terbuka, onBuka }: Props) {
   return (
     <div className="flex h-[590px] flex-col items-center overflow-hidden rounded-[36px] bg-[#f6efe3] bg-[radial-gradient(#e2d6c3_1px,transparent_1px)] [background-size:18px_18px] px-4 text-center">
