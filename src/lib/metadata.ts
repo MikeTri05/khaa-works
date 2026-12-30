@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
   return {
-    // Judul tab cukup nama merek. Judul halaman tetap dipakai untuk pratinjau saat link dibagikan.
     title: { absolute: "Khaa Works" },
     description: deskripsi,
     alternates: { canonical: jalur },
