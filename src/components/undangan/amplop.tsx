@@ -15,7 +15,7 @@ export default function Amplop({ nama, terbuka, onBuka }: Props) {
       <div className="relative mt-[104px] h-[146px] w-[219px] shrink-0 [perspective:1000px]">
         <div className="absolute inset-0 rounded-md bg-[#e6d5bd] shadow-2xl shadow-[#4a4036]/30" />
 
-        {/* surat di dalam amplop */}
+        {}
         <div
           className={`absolute inset-x-3 bottom-2 top-2 z-10 flex flex-col items-center justify-center rounded-sm bg-[#fffdf8] px-3 shadow transition-transform delay-300 duration-700 ease-out ${
             terbuka ? "-translate-y-[60%]" : ""
