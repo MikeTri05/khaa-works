@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-// Judul, deskripsi, dan pratinjau saat link dibagikan di WhatsApp atau media sosial
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
   return {
     // Judul tab cukup nama merek. Judul halaman tetap dipakai untuk pratinjau saat link dibagikan.
