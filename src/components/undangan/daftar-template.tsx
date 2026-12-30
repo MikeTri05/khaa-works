@@ -18,7 +18,6 @@ function Foto({ berkas, alt }: { berkas: string; alt: string }) {
   );
 }
 
-// Elegan dan Story digambar ulang tanpa foto, karena foto latar aslinya belum jelas izinnya
 const PRATINJAU: Record<(typeof templateUndangan)[number]["id"], ReactNode> = {
   elegan: (
     <div aria-hidden="true" className={`${LAYAR} bg-malam p-4 shadow-[0_0_0_1px_#5b4a28]`}>
