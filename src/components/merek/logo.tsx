@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// Bentuk kotaknya sama persis dengan src/app/icon.svg, tanpa latar.
 export default function Logo() {
   return (
     <Link href="/" className="flex min-h-11 items-center gap-3 text-white" aria-label="Khaa Works, ke beranda">
