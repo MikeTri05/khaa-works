@@ -8,7 +8,6 @@ import { skemaDaftarProduk } from "@/lib/skema-produk";
 // Kalau ada isian yang salah, pnpm build akan berhenti dan menyebutkan sebabnya.
 //
 // jenis : dibuatkan | aplikasi | unduhan | karya (dipajang, tidak dijual)
-// status: tersedia | segera
 export const daftarProduk = skemaDaftarProduk.parse([
   {
     slug: "undangan-digital",
