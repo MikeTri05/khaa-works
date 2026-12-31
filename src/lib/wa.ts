@@ -8,4 +8,4 @@ export function linkWa(pesan: string) {
   return `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
 }
 
-export const PESAN_UMUM = "Halo Khaa Works, saya mau bertanya soal produknya.";
+export const PESAN_UMUM = "Halo Khaa Works, ";
